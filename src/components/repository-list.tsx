@@ -49,19 +49,22 @@ export function RepositoryList({
   }
 
   return (
-    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
       {repositories.map((repo) => (
         <Card
           key={repo.id}
-          className="bg-gray-800/50 border-gray-700 hover:border-gray-600 transition-colors cursor-pointer group"
+          className="bg-gray-800/50 border-gray-700 hover:border-primary/50 hover:bg-gray-800/70 transition-all cursor-pointer group"
           onClick={() => onRepoSelect(repo)}
         >
-          <CardHeader>
-            <div className="flex items-start justify-between">
-              <CardTitle className="text-lg text-white group-hover:text-primary transition-colors">
-                {repo.name}
-              </CardTitle>
-              <Badge variant={repo.private ? "secondary" : "outline"} className="ml-2">
+          <CardHeader className="pb-3">
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex-1 min-w-0">
+                <CardTitle className="text-lg text-white group-hover:text-primary transition-colors truncate">
+                  {repo.name}
+                </CardTitle>
+                <p className="text-xs text-gray-500 mt-1">{repo.owner.login}</p>
+              </div>
+              <Badge variant={repo.private ? "secondary" : "outline"} className="shrink-0">
                 {repo.private ? (
                   <Lock className="h-3 w-3 mr-1" />
                 ) : (
@@ -70,20 +73,21 @@ export function RepositoryList({
                 {repo.private ? "Private" : "Public"}
               </Badge>
             </div>
-            <CardDescription className="text-gray-400 line-clamp-2">
+            <CardDescription className="text-gray-400 line-clamp-2 min-h-[2.5rem]">
               {repo.description || "No description"}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="flex items-center justify-between">
-              <div className="flex items-center text-sm text-gray-500">
-                <GitBranch className="h-4 w-4 mr-1" />
-                {repo.default_branch}
+              <div className="flex items-center gap-2 text-sm text-gray-500">
+                <GitBranch className="h-4 w-4" />
+                <span className="truncate">{repo.default_branch}</span>
               </div>
               <div className="flex gap-2">
                 <Button
                   variant="ghost"
                   size="sm"
+                  className="h-8 w-8 p-0"
                   onClick={(e) => {
                     e.stopPropagation();
                     window.open(repo.html_url, "_blank");

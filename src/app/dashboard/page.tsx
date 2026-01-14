@@ -3,11 +3,9 @@
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import { redirect } from "next/navigation";
-import { Header } from "@/components/header";
+import { DashboardLayout } from "@/components/dashboard-layout";
 import { OrganizationSelector } from "@/components/organization-selector";
-import { RepositoryList } from "@/components/repository-list";
-import { BranchCreationDialog } from "@/components/branch-creation-dialog";
-import { Toaster } from "@/components/ui/sonner";
+import { RepositoryTable } from "@/components/repository-table";
 import type { Repository, Organization } from "@/lib/github";
 
 export default function DashboardPage() {
@@ -17,7 +15,6 @@ export default function DashboardPage() {
   const [selectedOrg, setSelectedOrg] = useState<string | null>(null);
   const [selectedRepo, setSelectedRepo] = useState<Repository | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -58,12 +55,11 @@ export default function DashboardPage() {
 
   const handleRepoSelect = (repo: Repository) => {
     setSelectedRepo(repo);
-    setIsDialogOpen(true);
   };
 
   if (status === "loading") {
     return (
-      <div className="min-h-screen bg-gray-900 flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
       </div>
     );
@@ -74,39 +70,28 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-900">
-      <Header />
-      <main className="container py-8">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-white mb-2">Dashboard</h1>
-          <p className="text-gray-400">
-            Select a repository to set up your project branches
-          </p>
-        </div>
+    <DashboardLayout>
+      <div className="mb-6">
+        <h1 className="text-3xl font-bold mb-2">Dashboard</h1>
+        <p className="text-muted-foreground">
+          Select a repository and create project branches
+        </p>
+      </div>
 
-        <OrganizationSelector
-          organizations={organizations}
-          selectedOrg={selectedOrg}
-          onOrgSelect={handleOrgSelect}
-          userName={session.user?.login || ""}
-        />
+      <OrganizationSelector
+        organizations={organizations}
+        selectedOrg={selectedOrg}
+        onOrgSelect={handleOrgSelect}
+        userName={session.user?.login || ""}
+      />
 
-        <RepositoryList
-          repositories={repositories}
-          isLoading={isLoading}
-          onRepoSelect={handleRepoSelect}
-        />
-
-        <BranchCreationDialog
-          repository={selectedRepo}
-          isOpen={isDialogOpen}
-          onClose={() => {
-            setIsDialogOpen(false);
-            setSelectedRepo(null);
-          }}
-        />
-      </main>
-      <Toaster />
-    </div>
+      <RepositoryTable
+        repositories={repositories}
+        isLoading={isLoading}
+        selectedRepo={selectedRepo}
+        onRepoSelect={handleRepoSelect}
+        userLogin={session.user?.login || ""}
+      />
+    </DashboardLayout>
   );
 }

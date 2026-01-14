@@ -20,19 +20,21 @@ export function OrganizationSelector({
   userName,
 }: OrganizationSelectorProps) {
   return (
-    <Card className="mb-6 bg-gray-800/50 border-gray-700">
+    <Card className="mb-6">
       <CardContent className="pt-6">
-        <h3 className="text-sm font-medium text-gray-400 mb-4">
+        <h3 className="text-sm font-medium text-foreground mb-4 flex items-center gap-2">
+          <Building2 className="h-4 w-4" />
           Select account or organization
         </h3>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-2">
           <Button
             variant={selectedOrg === null ? "default" : "outline"}
             onClick={() => onOrgSelect(null)}
             className="gap-2"
+            size="sm"
           >
             <User className="h-4 w-4" />
-            {userName} (Personal)
+            {userName}
           </Button>
 
           {organizations.map((org) => (
@@ -41,6 +43,7 @@ export function OrganizationSelector({
               variant={selectedOrg === org.login ? "default" : "outline"}
               onClick={() => onOrgSelect(org.login)}
               className="gap-2"
+              size="sm"
             >
               <Avatar className="h-5 w-5">
                 <AvatarImage src={org.avatar_url} alt={org.login} />

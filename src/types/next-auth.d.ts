@@ -4,8 +4,8 @@ declare module "next-auth" {
   interface Session {
     accessToken?: string;
     user: {
-      id: string;
-      login: string;
+      id?: string;
+      login?: string;
     } & DefaultSession["user"];
   }
 }

@@ -32,7 +32,6 @@ export async function getUserRepositories(
 ): Promise<Repository[]> {
   const octokit = createOctokitClient(accessToken);
   const { data } = await octokit.repos.listForAuthenticatedUser({
-    visibility: "public",
     sort: "updated",
     per_page: 100,
   });
@@ -56,7 +55,7 @@ export async function getOrganizationRepositories(
   const octokit = createOctokitClient(accessToken);
   const { data } = await octokit.repos.listForOrg({
     org,
-    type: "public",
+    type: "all",
     sort: "updated",
     per_page: 100,
   });

@@ -54,25 +54,26 @@ export function BranchCreationDialog({
         body: JSON.stringify({
           owner: repository.owner.login,
           repo: repository.name,
-          projectName: projectName.trim(),
+          branchName: normalizedName,
           baseBranch: repository.default_branch,
         }),
       });
 
       const data = await res.json();
 
-      if (res.ok) {
-        setResult(data);
-        if (data.mainBranch.success && data.devBranch.success) {
-          toast.success("Branches created successfully!", {
-            description: `Created ${mainBranchName} and ${devBranchName}`,
-          });
-        } else {
-          toast.warning("Some branches may not have been created", {
-            description: "Check the results below",
-          });
-        }
+      if (res.ok && data.success) {
+        setResult({
+          mainBranch: { success: true, message: `Branch '${mainBranchName}' created successfully` },
+          devBranch: { success: true, message: `Branch '${devBranchName}' created successfully` }
+        });
+        toast.success("Branches created successfully!", {
+          description: data.message,
+        });
       } else {
+        setResult({
+          mainBranch: { success: false, message: data.error || "Failed to create branches" },
+          devBranch: { success: false, message: data.error || "Failed to create branches" }
+        });
         toast.error("Failed to create branches", {
           description: data.error,
         });
@@ -80,6 +81,10 @@ export function BranchCreationDialog({
     } catch (error) {
       console.error("Failed to create branches:", error);
       toast.error("An error occurred while creating branches");
+      setResult({
+        mainBranch: { success: false, message: "Network error" },
+        devBranch: { success: false, message: "Network error" }
+      });
     } finally {
       setIsCreating(false);
     }

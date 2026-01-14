@@ -13,14 +13,14 @@ import { Github } from "lucide-react";
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
-      <Card className="w-full max-w-md mx-4 bg-gray-800/50 border-gray-700">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-secondary/20 to-background">
+      <Card className="w-full max-w-md mx-4">
         <CardHeader className="text-center">
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
             <Github className="h-8 w-8 text-primary" />
           </div>
-          <CardTitle className="text-2xl text-white">GitControl</CardTitle>
-          <CardDescription className="text-gray-400">
+          <CardTitle className="text-2xl">GitControl</CardTitle>
+          <CardDescription>
             Manage your GitHub repositories with ease. Create project branches
             automatically.
           </CardDescription>
@@ -34,7 +34,7 @@ export default function LoginPage() {
             <Github className="h-5 w-5" />
             Continue with GitHub
           </Button>
-          <p className="text-center text-xs text-gray-500">
+          <p className="text-center text-xs text-muted-foreground">
             We&apos;ll request access to your public repositories and organizations.
           </p>
         </CardContent>
